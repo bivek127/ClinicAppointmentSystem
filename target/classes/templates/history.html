@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking History</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+            background: #fafafa;
+            color: #222;
+        }
+
+        h1, h2 {
+            color: #2b6bb0;
+        }
+
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #2b6bb0;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f0f4ff;
+        }
+
+        input, button {
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 5px;
+        }
+
+        button {
+            background: #2b6bb0;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background: #1e4f84;
+        }
+
+        a {
+            color: #2b6bb0;
+            font-size: 15px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+<body>
+<h2>Your Appointment History</h2>
+
+<table border="1">
+    <tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Booked Time</th></tr>
+
+    <tr th:each="ap : ${appointments}">
+        <td th:text="${ap.slot.doctorName}"></td>
+        <td th:text="${ap.slot.specialization}"></td>
+        <td th:text="${ap.slot.date}"></td>
+        <td th:text="${ap.bookedTime}"></td>
+    </tr>
+</table>
+
+<br>
+<a href="/">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Slot Management</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+            background: #fafafa;
+            color: #222;
+        }
+
+        h1, h2 {
+            color: #2b6bb0;
+        }
+
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #2b6bb0;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f0f4ff;
+        }
+
+        input, button {
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 5px;
+        }
+
+        button {
+            background: #2b6bb0;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background: #1e4f84;
+        }
+
+        a {
+            color: #2b6bb0;
+            font-size: 15px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+<body>
+<h2>Admin - Manage Doctor Slots</h2>
+
+<form action="/admin/addSlot" method="post">
+    <input type="text" name="doctorName" placeholder="Doctor Name" required>
+    <input type="text" name="specialization" placeholder="Specialization" required>
+    <input type="text" name="date" placeholder="Date Ex: 2025-11-05" required>
+    <button type="submit">Add Slot</button>
+</form>
+
+<br>
+
+<table border="1">
+    <tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Status</th><th>Delete</th></tr>
+
+    <tr th:each="slot : ${slots}">
+        <td th:text="${slot.doctorName}"></td>
+        <td th:text="${slot.specialization}"></td>
+        <td th:text="${slot.date}"></td>
+        <td th:text="${slot.status}"></td>
+        <td><a th:href="@{'/admin/delete/' + ${slot.id}}">Delete</a></td>
+    </tr>
+
+</table>
+
+<br>
+<a href="/">Patient View</a>
+</body>
+</html>
